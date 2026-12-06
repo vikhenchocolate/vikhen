@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#25231f">
+<meta name="robots" content="noindex">
+<title>Ціни зараз · VIKHEN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e8;color:#292720;font-family:Arial,sans-serif}
+main{max-width:480px;margin:auto;padding:14px 14px 20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{letter-spacing:3px;font:700 16px Georgia,serif;color:#95703f}
+a{color:#67543b;font-size:13px;text-underline-offset:4px}h1{font:28px Georgia,serif;margin:0 0 5px}
+#week{color:#746c60;font-size:13px;margin:0 0 12px}
+.cards{display:grid;gap:6px}
+article{background:#fff;border:1px solid #e5ded1;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+article>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2{font-size:16px;margin:0}article p{margin:0;font-size:12px;color:#82776a}
+.amount{font-size:27px;font-weight:700;white-space:nowrap;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.amount span{font-size:15px;font-weight:400;color:#82776a;margin-left:4px}
+.info{background:#292720;color:#f6efdf;border-radius:12px;padding:12px;margin-top:10px}
+.info p{margin:4px 0;font-size:12px;line-height:1.35}#rate{font-size:17px;font-weight:600;margin:0 0 6px}
+#status{color:#dfc99f}#updated{color:#c8beb0}
+button{width:100%;border:0;border-radius:8px;min-height:44px;background:#bc955b;color:#241e15;font:600 14px Arial;margin-top:8px;cursor:pointer}
+button:disabled{opacity:.6}button:focus-visible,a:focus-visible{outline:3px solid #ab793a;outline-offset:3px}
+.note{font-size:11px;line-height:1.4;color:#81786b;margin:10px 2px 0}
+.discount{margin-top:10px;padding:12px;background:#fff;border:1px solid #e5ded1;border-radius:12px}
+.discount h2{margin-bottom:10px}
+.discount-fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+.discount label{display:grid;gap:4px;font-size:12px;color:#746c60}
+.discount input,.discount select{width:100%;min-width:0;min-height:44px;font:16px Arial;color:#292720;background:#fff;border:1px solid #cfc4b1;border-radius:8px;padding:8px}
+.discount input:focus-visible,.discount select:focus-visible{outline:2px solid #ab793a;outline-offset:2px}
+.discount-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.discount-presets button{background:#f1eadf}
+.discount-presets button[aria-pressed="true"]{background:#bc955b}
+.discount-result{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.discount-result p{display:grid;gap:3px;font-size:12px;margin:0;color:#746c60}
+.discount-result strong{font-size:15px;color:#292720;font-variant-numeric:tabular-nums;white-space:nowrap}
+.discount-result .discount-total{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #e5ded1;padding-top:8px;font-size:14px;color:#292720}
+.discount-total strong{font-size:24px}
+.discount-note{font-size:11px;line-height:1.35;color:#81786b;margin:6px 0 0}
+#discount-error{font-size:12px;color:#a12e24;line-height:1.4;margin:6px 0}
+#discount-error:empty{display:none}
+@media(max-width:350px){main{padding:12px 10px}.amount{font-size:25px}article>div:first-child{gap:4px}h2{font-size:15px}}
+</style>
+<script src="assets/pricing-math.js" defer></script>
+<script src="assets/pricing-config.js" defer></script>
+<script src="assets/vikhen-currency.js" defer></script>
+<script src="assets/prices-now.js" defer></script>
+</head>
+<body><main>
+<header><span class="brand">VIKHEN</span><a href="index.html">Каталог</a></header>
+<h1>Ціни зараз</h1><p id="week">Визначаємо поточний тиждень…</p>
+<div class="cards" aria-live="polite">
+<article><div><h2>Alisa</h2><p>250 г</p></div><div class="amount" id="Alisa">—</div></article>
+<article><div><h2>Mira</h2><p>250 г</p></div><div class="amount" id="Mira">—</div></article>
+<article><div><h2>Ексклюзивна</h2><p>400 г</p></div><div class="amount" id="Exclusive">—</div></article>
+</div>
+<section class="discount" aria-labelledby="discount-title">
+<h2 id="discount-title">Калькулятор знижки</h2>
+<div class="discount-fields">
+<label>Картина<select id="discount-model"><option value="Alisa">Alisa</option><option value="Mira">Mira</option><option value="Exclusive">Ексклюзивна</option></select></label>
+<label>Знижка, %<input id="discount-percent" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0" aria-describedby="discount-error"></label>
+</div>
+<div class="discount-presets" aria-label="Швидкий вибір знижки">
+<button type="button" data-discount="0">0%</button><button type="button" data-discount="5">5%</button><button type="button" data-discount="10">10%</button><button type="button" data-discount="15">15%</button>
+</div>
+<p id="discount-error" role="status"></p>
+<div class="discount-result" aria-live="polite">
+<p>Без знижки <strong id="discount-base">—</strong></p>
+<p>Економія <strong id="discount-saving">—</strong></p>
+<p class="discount-total">Для клієнта <strong id="discount-total">—</strong></p>
+</div>
+<p class="discount-note">Розрахунок за одну картину, з округленням до копійок.</p>
+</section>
+<section class="info" aria-label="Дані розрахунку">
+<p id="rate">Завантаження курсу…</p><p id="adjustment"></p>
+<p id="status" role="status"></p><p id="updated"></p>
+<button id="refresh" type="button">Оновити ціни</button>
+</section>
+<p class="note">Ціни виробів за налаштуваннями сайту. Доставку уточнюйте окремо.</p>
+<noscript>Увімкніть JavaScript, щоб побачити актуальні ціни.</noscript>
+</main></body></html>
