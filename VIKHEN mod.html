@@ -861,7 +861,18 @@ if (browseMode) {
     noticeSummary.textContent = "Про макет";
     notice.append(noticeSummary);
     notice.className = "frame-browse-notice";
+    notice.open = true;
     notice.append("Цей макет призначений для того, щоб ви могли оцінити, як вибране фото орієнтовно виглядатиме в рамці.", document.createElement("br"), "Відтінок кольору готової шоколадної картини може відрізнятися від віртуальної моделі.", document.createElement("br"), "Перед виготовленням шоколадної картини майстер особисто погодить із вами остаточний макет.");
+    const noticeOk = document.createElement("button");
+    noticeOk.type = "button";
+    noticeOk.className = "secondary";
+    noticeOk.textContent = "ОК";
+    noticeOk.style.cssText = "display:block;margin-top:6px;padding:5px 14px;min-height:32px";
+    noticeOk.addEventListener("click", () => {
+      notice.open = false;
+      noticeSummary.focus();
+    });
+    notice.append(noticeOk);
     byId("previewTitle").closest(".preview-head").after(notice);
   }
   art.setAttribute("aria-describedby", "previewHelp");
