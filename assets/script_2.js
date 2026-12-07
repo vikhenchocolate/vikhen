@@ -175,6 +175,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const gallery = document.getElementById('frame-gallery');
     if (gallery?.showModal) {
         const viewer = gallery.querySelector('iframe');
+        const notice = gallery.querySelector('.gallery-notice');
+        document.getElementById('frame-notice-ok').addEventListener('click', () => {
+            notice.open = false;
+            notice.querySelector('summary').focus();
+        });
         const typeByFamily = {
             Alisa: "Картина з рамкою 'Alisa'",
             Mira: "Картина з рамкою 'Mira'",
@@ -206,6 +211,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const url = new URL(link.href);
                 url.searchParams.set('fitting', '4');
                 viewer.src = url.href;
+                notice.open = true;
                 gallery.showModal();
             });
         }
