@@ -409,10 +409,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
 #frame-gallery{width:min(1320px,98vw);max-width:none;height:96dvh;max-height:98dvh;padding:0;border:0;border-radius:16px;background:var(--paper)}
 #frame-gallery[open]{display:flex;flex-direction:column}
 #frame-gallery::backdrop{background:#161310a0}
-#frame-gallery .gallery-bar{display:grid;grid-template-columns:minmax(76px,1fr) minmax(0,auto) minmax(76px,1fr);align-items:center;padding:4px 12px;gap:8px;font-size:14px;line-height:1.2}
-#frame-gallery-notice{font-size:12px;line-height:1.35;grid-column:2;margin:0;text-align:center;color:#b01824;border:1px solid currentColor;border-radius:6px;padding:4px 10px}
-#frame-gallery .gallery-bar form{grid-column:3;justify-self:end}
-@media(max-width:600px){#frame-gallery .gallery-bar{grid-template-columns:minmax(0,1fr);gap:4px}#frame-gallery-notice,#frame-gallery .gallery-bar form{grid-column:1}}
+#frame-gallery .gallery-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:5px 10px;flex:none;font-size:12px;line-height:1.35}
+.gallery-notice{min-width:0;flex:1;color:#9a2930}
+.gallery-notice summary{cursor:pointer;width:fit-content;min-height:32px;padding:7px 2px;font-weight:600}
+#frame-gallery-notice{font-size:12px;line-height:1.35;margin:0 0 5px;padding:6px 8px;border:1px solid #d8b4b4;border-radius:6px;max-height:25dvh;overflow:auto}
+#frame-gallery .gallery-bar form{flex:none;margin:0}
 #frame-gallery button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:4px 9px;min-height:28px}
 #frame-gallery iframe{flex:1;min-height:0;width:100%;border:0}
 .product-fitting{display:grid;gap:5px;font-size:13px;overflow-wrap:anywhere}
@@ -688,7 +689,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px}
 
 <dialog id="frame-gallery" aria-label="Рамки й примірка фото" aria-describedby="frame-gallery-notice">
   <div class="gallery-bar">
-    <p id="frame-gallery-notice">Цей макет призначений для того, щоб ви могли оцінити, як вибране фото орієнтовно виглядатиме в рамці.<br>Відтінок кольору готової шоколадної картини може відрізнятися від віртуальної моделі.<br>Перед виготовленням шоколадної картини майстер особисто погодить із вами остаточний макет.</p>
+    <details class="gallery-notice"><summary>Про макет</summary><p id="frame-gallery-notice">Цей макет призначений для того, щоб ви могли оцінити, як вибране фото орієнтовно виглядатиме в рамці.<br>Відтінок кольору готової шоколадної картини може відрізнятися від віртуальної моделі.<br>Перед виготовленням шоколадної картини майстер особисто погодить із вами остаточний макет.</p></details>
     <form method="dialog"><button type="submit">Закрити</button></form>
   </div>
   <iframe title="Перегляд рамок і примірка фото VIKHEN"></iframe>
