@@ -481,16 +481,22 @@ input.numeric-value:focus{border-color:#936321;box-shadow:0 0 0 3px #c3944728}
 .frame-browse-pick:focus-within{outline:2px solid var(--green);outline-offset:3px}
 .frame-browse-notice{padding:0 12px 7px;font-size:12px;line-height:1.45;color:var(--muted)}
 .frame-browse:not(.frame-browse-photo) .art{cursor:default;touch-action:auto}
-.frame-browse .preview{display:flex;flex-direction:column;height:auto}
+/* Client fitting uses document scrolling; fixed editor panels must not shrink it. */
+body.frame-browse{display:block;height:auto;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+.frame-browse .layout{height:auto;align-items:start}
+.frame-browse .controls{height:auto;max-height:none;overflow:visible}
+.frame-browse .preview{display:flex;flex-direction:column;height:auto;overflow:hidden}
+.frame-browse .preview>*{flex-shrink:0}
 .frame-browse .stage{container-type:normal;height:auto;min-height:0;overflow:visible;padding:8px}
-.frame-browse .preview-space{width:100%;height:auto;aspect-ratio:auto}
-.frame-browse .art{width:min(100%,calc(75dvh * var(--picture-ratio,1.5)));height:auto;max-height:none}
+.frame-browse .preview-space{display:block;width:100%;height:auto;aspect-ratio:auto}
+.frame-browse .art{display:block;margin:auto;width:min(100%,calc(65vh * var(--picture-ratio,1.5)));width:min(100%,calc(65svh * var(--picture-ratio,1.5)));height:auto;max-height:none}
 .frame-browse .preview-foot{display:flex}
 .frame-browse .preview-foot p{white-space:normal;overflow:visible}
 .frame-browse-back{color:var(--green);font-weight:650}
 @media(max-width:700px){
   .frame-browse .layout{display:flex;flex-direction:column;height:auto;min-height:0}
-  .frame-browse .preview,.frame-browse .controls{width:100%;height:auto;position:static;overflow:visible}
+  .frame-browse .preview,.frame-browse .controls{width:100%;height:auto;max-height:none;position:static;flex:none}
+  .frame-browse .art{width:min(100%,calc(50vh * var(--picture-ratio,1.5)));width:min(100%,calc(50svh * var(--picture-ratio,1.5)))}
   .frame-browse .preview{order:-1}
   .frame-browse .stage{padding:8px}
 }
@@ -1976,6 +1982,6 @@ for (const range of document.querySelectorAll('input[type="range"]')) {
   });
 }
 </script>
-<aside style="padding:18px;text-align:center"><strong id="modelPrice" aria-live="polite"></strong></aside>
+<aside style="padding:10px 14px;text-align:center;background:#fffaf0;color:#292720;border-top:1px solid #c2a478"><strong id="modelPrice" aria-live="polite"></strong></aside>
 <script>document.addEventListener('vikhen:currency-ready',()=>render());</script></body>
 </html>
