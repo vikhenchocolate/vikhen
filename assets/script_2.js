@@ -384,6 +384,7 @@ document.addEventListener('DOMContentLoaded', function() {
         formData.append('comment', comment || 'Без коментаря');
         formData.append('date', new Date().toLocaleString('uk-UA'));
         formData.append('totalPrice', `${finalPrice}`);
+        formData.append('totalPriceFormatted', currency.formatUah(finalPrice));
 
         const items = Array.from(productBlocks, (block, index) => {
             const number = index + 1;
@@ -391,7 +392,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const color = block.querySelector('.product-color').value;
             const flavor = block.querySelector('.product-flavor').value;
             const inscription = block.querySelector('.product-inscription').value.trim() || 'Без напису';
-            const price = PRICES_USD[type] ? `${getItemPrice(type)} грн` : 'Ціна не вказана';
+            const itemPriceNum = PRICES_USD[type] ? getItemPrice(type) : null;
+            const price = itemPriceNum !== null ? `${itemPriceNum}` : 'Ціна не вказана';
+            const priceFormatted = itemPriceNum !== null ? currency.formatUah(itemPriceNum) : 'Ціна не вказана';
             const fitting = fittingDrafts.get(block);
             const photoFile = block.querySelector('.product-photo').files[0] ?? fitting?.file;
 
@@ -400,7 +403,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 : photoPlaceholder ? `Картина_${number}_не-завантажено.jpg` : null;
             const preview = fitting?.preview ? `Макет_картини_${number}.png` : null;
 
-            return { number, type, color, flavor, inscription, price, photo, preview, photoPlaceholder,
+            return { number, type, color, flavor, inscription, price, priceFormatted, photo, preview, photoPlaceholder,
                 photoFile, previewFile: fitting?.preview };
         });
 
@@ -425,7 +428,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         const summary = items.map(item =>
-            `${item.number}) ${item.type} | Колір: ${item.color} | Шоколад: ${item.flavor} | Напис: ${item.inscription} | Ціна: ${item.price} | Фото: ${item.photoPlaceholder ? 'НЕ ЗАВАНТАЖЕНО' : item.photo ? 'додано' : 'не додано'}`
+            `${item.number}) ${item.type} | Колір: ${item.color} | Шоколад: ${item.flavor} | Напис: ${item.inscription} | Ціна: ${item.priceFormatted} | Фото: ${item.photoPlaceholder ? 'НЕ ЗАВАНТАЖЕНО' : item.photo ? 'додано' : 'не додано'}`
         );
         formData.append('product', summary.join('\n'));
         formData.append('quantity', items.length);
