@@ -1,12 +1,12 @@
 window.VikhenPricingConfig = {
   "priceCurrency": "USD",
   "prices": {
-    "Alisa": 14,
-    "Mira": 14,
-    "Exclusive": 21
+    "Alisa": 13,
+    "Mira": 13,
+    "Exclusive": 20
   },
   "rateMode": "auto",
-  "rate": 45.16,
+  "rate": 45.35,
   "roundStep": 1,
-  "weekly": true
+  "weekly": false
 };
